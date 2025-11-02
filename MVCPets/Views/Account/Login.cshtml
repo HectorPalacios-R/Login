@@ -1,0 +1,200 @@
+﻿@model MVCPets.Models.Login
+@{
+    ViewData["Title"] = "Sign in";
+}
+
+<div class="auth-wrapper">
+    <div class="card auth-card">
+        <div class="auth-header">
+            <h1>Sign in</h1>
+            <p class="subtitle">Welcome back. Please enter your details.</p>
+        </div>
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success" role="alert">
+                @TempData["SuccessMessage"]
+            </div>
+        }
+
+        <form asp-action="Login" method="post" novalidate>
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+            <div class="form-field">
+                <label asp-for="Username"></label>
+                <input asp-for="Username" class="text-input" autocomplete="username" />
+                <span asp-validation-for="Username" class="field-validation"></span>
+            </div>
+
+            <div class="form-field password-field">
+                <label asp-for="Password"></label>
+                <div class="password-input">
+                    <input asp-for="Password" class="text-input" id="PasswordInput" autocomplete="current-password" />
+                    <button type="button" class="toggle-visibility" id="TogglePasswordVisibility" aria-label="Toggle password visibility">
+                        <span class="eye" id="EyeIcon">Show</span>
+                    </button>
+                </div>
+                <span asp-validation-for="Password" class="field-validation"></span>
+            </div>
+
+            <button type="submit" class="primary-button">Sign in</button>
+            <p class="switch">
+                Do not have an account?
+                <a asp-action="Register">Create one</a>
+            </p>
+        </form>
+    </div>
+</div>
+
+<!-- Password visibility script -->
+<script>
+    (function () {
+        const input = document.getElementById('PasswordInput');
+        const eyeButton = document.getElementById('TogglePasswordVisibility');
+        const eyeIcon = document.getElementById('EyeIcon');
+
+        eyeButton.addEventListener('click', function () {
+            const isPassword = input.getAttribute('type') === 'password';
+            input.setAttribute('type', isPassword ? 'text' : 'password');
+            eyeIcon.textContent = isPassword ? 'Hide' : 'Show';
+        });
+    })();
+</script>
+
+<!-- Minimal, professional CSS placed at the bottom as requested -->
+<style>
+    .auth-wrapper {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(1200px 600px at 10% 10%, rgba(0,0,0,0.03), transparent), radial-gradient(900px 500px at 90% 20%, rgba(0,0,0,0.04), transparent), #f8fafc;
+        padding: 24px;
+    }
+
+    .auth-card {
+        width: 100%;
+        max-width: 520px;
+        border: 1px solid #e5e7eb;
+        border-radius: 16px;
+        padding: 28px;
+        background: #ffffff;
+        box-shadow: 0 30px 60px rgba(0,0,0,0.06);
+    }
+
+    .auth-header h1 {
+        margin: 0 0 6px 0;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0.2px;
+    }
+
+    .subtitle {
+        margin: 0 0 18px 0;
+        color: #6b7280;
+        font-size: 14px;
+    }
+
+    .validation-summary {
+        color: #b91c1c;
+        margin-bottom: 8px;
+        font-size: 14px;
+    }
+
+    .form-field {
+        margin-bottom: 16px;
+    }
+
+    .text-input, .password-input input {
+        width: 100%;
+        border: 1px solid #d1d5db;
+        border-radius: 10px;
+        padding: 12px 14px;
+        font-size: 15px;
+        outline: none;
+        transition: border-color .2s ease;
+        background: #fff;
+    }
+
+        .text-input:focus, .password-input input:focus {
+            border-color: #2563eb;
+        }
+
+    .password-input {
+        position: relative;
+    }
+
+    .toggle-visibility {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        border: 0;
+        background: transparent;
+        padding: 6px 8px;
+        cursor: pointer;
+        font-size: 14px;
+        color: #2563eb;
+    }
+
+    .primary-button {
+        width: 100%;
+        border: 0;
+        background: linear-gradient(135deg, #2563eb, #1d4ed8);
+        color: #fff;
+        border-radius: 12px;
+        padding: 12px 16px;
+        font-weight: 600;
+        letter-spacing: .2px;
+        cursor: pointer;
+        transition: transform .05s ease, box-shadow .2s ease;
+        box-shadow: 0 10px 18px rgba(37, 99, 235, 0.25);
+    }
+
+        .primary-button:hover {
+            box-shadow: 0 14px 24px rgba(37, 99, 235, 0.35);
+        }
+
+        .primary-button:active {
+            transform: translateY(1px);
+        }
+
+    .field-validation {
+        display: block;
+        margin-top: 6px;
+        color: #b91c1c;
+        font-size: 12px;
+    }
+
+    .switch {
+        margin-top: 14px;
+        font-size: 14px;
+        color: #475569;
+        text-align: center;
+    }
+
+        .switch a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+            .switch a:hover {
+                text-decoration: underline;
+            }
+
+    .alert-success {
+        border-radius: 10px;
+        padding: 10px 12px;
+        margin-bottom: 12px;
+        background: #ecfdf5;
+        color: #065f46;
+        border: 1px solid #a7f3d0;
+        font-size: 14px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: 600;
+    }
+</style>

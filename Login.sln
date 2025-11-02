@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36414.22
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "APIPets", "APIPets\APIPets.csproj", "{EBF3A9EC-EC4E-40E8-8D5A-46043F0F4058}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MVCPets", "MVCPets\MVCPets.csproj", "{4250A4FE-E115-4F1B-818D-03320A29A908}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{EBF3A9EC-EC4E-40E8-8D5A-46043F0F4058}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EBF3A9EC-EC4E-40E8-8D5A-46043F0F4058}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EBF3A9EC-EC4E-40E8-8D5A-46043F0F4058}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EBF3A9EC-EC4E-40E8-8D5A-46043F0F4058}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4250A4FE-E115-4F1B-818D-03320A29A908}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4250A4FE-E115-4F1B-818D-03320A29A908}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4250A4FE-E115-4F1B-818D-03320A29A908}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4250A4FE-E115-4F1B-818D-03320A29A908}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {1A263DCD-3E82-4DAA-9FE9-486DE40E602E}
+	EndGlobalSection
+EndGlobal
